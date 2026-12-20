@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA NAILS 3D — Интерактивная 3D-примерка маникюра</title>
+<title>AURA NAILS — Интерактивная 3D-палитра студии</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 
 <style>
@@ -19,7 +19,7 @@ header{background:rgba(251,248,246,.95);border-bottom:1px solid var(--bdr);paddi
 .tag{display:inline-block;background:var(--soft);color:var(--acc2);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--bdr);margin-bottom:8px}
 h1{font-size:30px;margin-bottom:6px}.sub{color:var(--muted);font-size:15px}
 .studio{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin:18px 0 40px;align-items:start}
-.stage{background:radial-gradient(circle at 50% 45%,#fff 0%,#ead8cf 100%);border:1px solid var(--bdr);border-radius:22px;padding:16px;text-align:center}
+.stage{background:radial-gradient(circle at 50% 40%,#fff 0%,#ead8cf 100%);border:1px solid var(--bdr);border-radius:22px;padding:16px;text-align:center}
 #canvas3d{width:100%;height:340px;border-radius:16px;cursor:grab;touch-action:none}
 #canvas3d:active{cursor:grabbing}
 .panel{background:var(--card);border:1px solid var(--bdr);border-radius:22px;padding:22px;box-shadow:0 10px 26px rgba(84,52,41,.06)}
@@ -41,25 +41,25 @@ footer{border-top:1px solid var(--bdr);padding:18px 0;text-align:center;color:va
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">AURA<span>.</span>3D</div><a href="#studio" class="btn">3D-Примерка</a></div></header>
+<header><div class="wrap nav"><div class="logo">AURA<span>.</span>NAILS</div><a href="#studio" class="btn">3D-Палитра</a></div></header>
 <main class="wrap">
   <section class="hero">
-    <span class="tag">Интерактивная 3D-модель кисти руки</span>
-    <h1>Покрутите 3D-руку и примерьте оттенок и форму ногтей</h1>
-    <p class="sub">Зажмите мышку или палец, чтобы осмотреть 3D-маникюр под любым углом при студийном освещении.</p>
+    <span class="tag">Интерактивный 3D-шоурум оттенков</span>
+    <h1>Выберите оттенок, форму и финиш покрытия в 3D</h1>
+    <p class="sub">Покрутите 3D-флакон и типс палитры мышкой — оцените глубину цвета, глянец и матовый бархат.</p>
   </section>
   <section id="studio" class="studio">
     <div class="stage">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>3D-СЦЕНА · ВРАЩАЙТЕ 360°</span><span id="previewTag">Миндаль · Глянец</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>3D-ШОУРУМ · ВРАЩАЙТЕ 360°</span><span id="previewTag">Миндаль · Глянец</span></div>
       <div id="canvas3d"></div>
       <div style="font-size:13px;color:var(--muted);margin-top:6px">Оттенок: <b id="cName" style="color:var(--text)">Пыльная роза</b></div>
     </div>
     <div class="panel">
-      <div class="lbl" style="margin-top:0">1. Палетка гель-лаков</div>
+      <div class="lbl" style="margin-top:0">1. Палетка гель-лаков студии</div>
       <div class="tips" id="swatches"></div>
-      <div class="lbl">2. Форма 3D-ногтей</div>
+      <div class="lbl">2. Форма ногтей</div>
       <div class="pills" id="shapes"></div>
-      <div class="lbl">3. Покрытие и уход</div>
+      <div class="lbl">3. Топ и укрепление</div>
       <div class="pills" id="extras"></div>
       <div class="cart">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -67,62 +67,59 @@ footer{border-top:1px solid var(--bdr);padding:18px 0;text-align:center;color:va
           <div id="tot" style="font-size:28px;font-weight:800;color:var(--acc2)">1 900 ₽</div>
         </div>
         <div class="row"><input id="uName" class="inp" placeholder="Ваше имя"><input id="uTel" class="inp" placeholder="+7 (___) ___-__-__"></div>
-        <button class="btn" style="width:100%" onclick="book()">Записаться с этим 3D-образом</button>
+        <button class="btn" style="width:100%" onclick="book()">Записаться с этим оттенком</button>
         <label style="font-size:11px;color:var(--muted);display:block;margin-top:8px"><input type="checkbox" checked> Согласна с Политикой конфиденциальности (152-ФЗ)</label>
       </div>
     </div>
   </section>
 </main>
-<footer>AURA NAILS · Студия эстетичного маникюра и 3D-дизайна</footer>
+<footer>AURA NAILS · Студия эстетичного маникюра и дизайна</footer>
 <div id="toast"></div>
 <script>
 const box=document.getElementById('canvas3d');
 const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(36,box.clientWidth/340,0.1,100);
-cam.position.set(0,0.6,6.8);
+const cam=new THREE.PerspectiveCamera(34,box.clientWidth/340,0.1,100);
+cam.position.set(0,0.4,6.4);
 const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
 ren.setSize(box.clientWidth,340);ren.setPixelRatio(Math.min(window.devicePixelRatio,2));
 box.appendChild(ren.domElement);
 
-scene.add(new THREE.AmbientLight(0xfff5ee,1.1));
-const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(3,5,5);scene.add(key);
-const rim=new THREE.DirectionalLight(0xffd6c4,0.8);rim.position.set(-4,-2,3);scene.add(rim);
+scene.add(new THREE.AmbientLight(0xfff5ee,1.2));
+const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(4,6,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xffdfd3,0.9);fill.position.set(-4,2,3);scene.add(fill);
+const back=new THREE.DirectionalLight(0xffffff,1.1);back.position.set(0,4,-5);scene.add(back);
 
-const skinMat=new THREE.MeshStandardMaterial({color:0xf0c2ad,roughness:0.55,metalness:0.02});
-const nailMat=new THREE.MeshPhysicalMaterial({color:0xd97b74,roughness:0.12,metalness:0.05,clearcoat:1,clearcoatRoughness:0.08});
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.32,roughness:0.06,metalness:0.05,clearcoat:1});
+const polishMat=new THREE.MeshPhysicalMaterial({color:0xd97b74,roughness:0.1,metalness:0.04,clearcoat:1,clearcoatRoughness:0.06});
+const goldMat=new THREE.MeshStandardMaterial({color:0xd4a373,roughness:0.25,metalness:0.85});
+const capMat=new THREE.MeshStandardMaterial({color:0x29211e,roughness:0.35,metalness:0.1});
 
-const hand=new THREE.Group();scene.add(hand);
-const palm=new THREE.Mesh(new THREE.BoxGeometry(1.75,1.85,0.52),skinMat);
-palm.position.set(0,-1.05,0);hand.add(palm);
-const wrist=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.68,1.1,24),skinMat);
-wrist.position.set(0,-2.2,0);hand.add(wrist);
+const obj=new THREE.Group();scene.add(obj);
 
-const nails=[];
-const cfg=[
-  {x:-0.68,y:0.45,h:1.45,r:0.17,rz:0.08},
-  {x:-0.23,y:0.65,h:1.75,r:0.185,rz:0.02},
-  {x:0.23,y:0.55,h:1.6,r:0.175,rz:-0.03},
-  {x:0.66,y:0.28,h:1.25,r:0.155,rz:-0.09},
-  {x:-1.12,y:-0.72,h:1.05,r:0.19,rz:0.58}
-];
+// 3D-флакон люкс-лака слева
+const bottle=new THREE.Group();bottle.position.set(-0.75,-0.25,0);bottle.rotation.z=0.06;
+const inner=new THREE.Mesh(new THREE.CylinderGeometry(0.68,0.62,1.65,36),polishMat);
+const outer=new THREE.Mesh(new THREE.CylinderGeometry(0.76,0.69,1.82,36),glassMat);
+const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.34,0.22,32),goldMat);ring.position.y=1.0;
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.32,1.15,32),capMat);cap.position.y=1.68;
+bottle.add(inner,outer,ring,cap);obj.add(bottle);
 
-cfg.forEach(f=>{
-  const fg=new THREE.Group();fg.position.set(f.x,f.y,0);fg.rotation.z=f.rz;
-  const bone=new THREE.Mesh(new THREE.CapsuleGeometry(f.r,f.h,12,20),skinMat);
-  fg.add(bone);
-  const ng=new THREE.SphereGeometry(f.r*0.88,20,20);
-  ng.scale(0.95,1.65,0.42);
-  const nail=new THREE.Mesh(ng,nailMat);
-  nail.position.set(0,f.h*0.48,f.r*0.72);
-  nail.rotation.x=-0.12;
-  fg.add(nail);nails.push(nail);hand.add(fg);
-});
+// Парящая 3D-капля и крупный 3D-типс справа
+const drop=new THREE.Mesh(new THREE.SphereGeometry(0.26,28,28),polishMat);
+drop.scale.set(0.85,1.25,0.85);drop.position.set(0.18,1.15,0.35);obj.add(drop);
 
-let drag=false,px=0,py=0,ry=0.25,rx=0.18;
+const tipGeo=new THREE.SphereGeometry(0.65,32,32);
+tipGeo.scale(0.85,1.75,0.28);
+const tipMesh=new THREE.Mesh(tipGeo,polishMat);
+tipMesh.position.set(0.85,-0.15,0.2);tipMesh.rotation.set(-0.15,-0.25,-0.18);
+obj.add(tipMesh);
+
+let drag=false,px=0,py=0,ry=0.15,rx=0.1;
 box.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY};
 window.onpointerup=()=>drag=false;
-window.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-px)*0.012;rx=Math.max(-0.5,Math.min(0.6,rx+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY};
-(function loop(){requestAnimationFrame(loop);if(!drag)ry+=0.004;hand.rotation.y=ry;hand.rotation.x=rx;ren.render(scene,cam)})();
+window.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-px)*0.012;rx=Math.max(-0.4,Math.min(0.5,rx+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY};
+let t0=0;
+(function loop(){requestAnimationFrame(loop);t0+=0.03;if(!drag)ry+=0.005;obj.rotation.y=ry;obj.rotation.x=rx;drop.position.y=1.12+Math.sin(t0)*0.06;ren.render(scene,cam)})();
 
 const colors=[
   {n:'Пыльная роза',c:'#d97b74'},{n:'Молочный нюд',c:'#f1dfd5'},{n:'Спелая вишня',c:'#881337'},
@@ -130,7 +127,7 @@ const colors=[
   {n:'Графит',c:'#27272a'},{n:'Персиковый крем',c:'#f4a28c'}
 ];
 const shapes=[
-  {id:'almond',t:'Миндаль',sx:0.9,sy:1.85,p:0},{id:'square',t:'Мягкий квадрат',sx:1.05,sy:1.5,p:0},{id:'coffin',t:'Балерина (+200 ₽)',sx:0.82,sy:2.05,p:200}
+  {id:'almond',t:'Миндаль',sx:0.82,sy:1.85,p:0},{id:'square',t:'Мягкий квадрат',sx:1.0,sy:1.5,p:0},{id:'coffin',t:'Балерина (+200 ₽)',sx:0.75,sy:2.05,p:200}
 ];
 const extras=[
   {id:'gloss',t:'Глянцевый топ',p:0},{id:'matte',t:'Матовый вельвет (+150 ₽)',p:150},{id:'fort',t:'Укрепление гелем (+400 ₽)',p:400}
@@ -144,21 +141,21 @@ function renderUI(){
   shapes.forEach(x=>{const b=document.createElement('button');b.className='pill'+(x.id===curS.id?' active':'');b.textContent=x.t;b.onclick=()=>{curS=x;renderUI()};sh.appendChild(b)});
   const ex=document.getElementById('extras');ex.innerHTML='';
   extras.forEach(x=>{const b=document.createElement('button');b.className='pill'+(x.id===curE.id?' active':'');b.textContent=x.t;b.onclick=()=>{curE=x;renderUI()};ex.appendChild(b)});
-  nailMat.color.set(curC.c);
-  nailMat.roughness=curE.id==='matte'?0.72:0.1;
-  nailMat.clearcoat=curE.id==='matte'?0.05:1;
-  nails.forEach(n=>{n.scale.set(curS.sx,curS.sy,0.42)});
+  polishMat.color.set(curC.c);
+  polishMat.roughness=curE.id==='matte'?0.72:0.08;
+  polishMat.clearcoat=curE.id==='matte'?0.05:1;
+  tipMesh.scale.set(curS.sx,curS.sy,0.28);
   document.getElementById('cName').textContent=curC.n;
-  document.getElementById('previewTag').textContent=curS.t.split(' (')[0]+' · '+curE.t.split(' (')[0];
-  document.getElementById('tot').textContent=(1900+curS.p+curE.p).toLocaleString('ru-RU')+' ₽';
-  document.getElementById('desc').textContent=curC.n+', '+curS.t.split(' (')[0].toLowerCase();
+document.getElementById('previewTag').textContent=curS.t.split(' (')[0]+' · '+curE.t.split(' (')[0];
+document.getElementById('tot').textContent=(1900+curS.p+curE.p).toLocaleString('ru-RU')+' ₽';
+document.getElementById('desc').textContent=curC.n+', '+curS.t.split(' (')[0].toLowerCase();
 }
 function book(){
-  const n=document.getElementById('uName').value.trim(),t=document.getElementById('uTel').value.trim(),m=document.getElementById('toast');
-m.textContent=(!n||!t)?'Укажите имя и телефон':'3D-образ «'+curC.n+'» сохранён для мастера!';
+const n=document.getElementById('uName').value.trim(),t=document.getElementById('uTel').value.trim(),m=document.getElementById('toast');
+m.textContent=(!n||!t)?'Укажите имя и телефон':'Оттенок «'+curC.n+'» забронирован для мастера!';
 m.style.display='block';setTimeout(()=>m.style.display='none',3500);
 }
 renderUI();
-  </script>
+</script>
 </body>
 </html>
